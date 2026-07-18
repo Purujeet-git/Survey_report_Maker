@@ -3,6 +3,7 @@
 import uuid
 from pathlib import Path
 from fastapi import UploadFile
+import shutil
 
 from config import (
     UPLOAD_DIR,
@@ -10,6 +11,14 @@ from config import (
     MAX_FILE_SIZE
 )
 
+UPLOAD_DIR = Path(
+    "uploads"
+)
+
+
+UPLOAD_DIR.mkdir(
+    exist_ok=True
+)
 
 def generate_filename(filename: str) -> str:
     """

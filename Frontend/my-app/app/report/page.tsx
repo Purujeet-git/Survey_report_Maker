@@ -75,8 +75,7 @@ const ReportPage = () => {
                 const extractionPromises =
                     [];
 
-                const documentOrder =
-                    [];
+                const documentOrder:string[] = [];
 
                 if (policyFile) {
 
@@ -206,6 +205,64 @@ const ReportPage = () => {
 
                 setLoading(false);
             }
+        };
+
+    const handleDownload =
+        async () => {
+
+            const formData =
+                new FormData();
+
+            if (policyFile) {
+                formData.append(
+                    "policy_file",
+                    policyFile
+                );
+            }
+
+            if (rcFile) {
+                formData.append(
+                    "rc_file",
+                    rcFile
+                );
+            }
+
+            if (dlFile) {
+                formData.append(
+                    "dl_file",
+                    dlFile
+                );
+            }
+
+            const response =
+                await fetch(
+                    "http://localhost:8000/api/report/generate",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+            const blob =
+                await response.blob();
+
+            const url =
+                window.URL
+                    .createObjectURL(
+                        blob
+                    );
+
+            const a =
+                document.createElement(
+                    "a"
+                );
+
+            a.href = url;
+
+            a.download =
+                "Survey_Report.docx";
+
+            a.click();
         };
 
     return (
@@ -352,6 +409,14 @@ const ReportPage = () => {
                     </pre>
                 )
             }
+
+            <button
+                onClick={
+                    handleDownload
+                }
+            >
+                Download Report
+            </button>
 
         </div>
     );

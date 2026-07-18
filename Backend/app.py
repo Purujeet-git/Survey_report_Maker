@@ -8,6 +8,10 @@ from routes.document import (
     router as document_router
 )
 
+from routes.report import (
+    router as report_router
+)
+
 app = FastAPI(
     title="Policy OCR API",
     description="Insurance Policy Data Extraction using Gemini",
@@ -54,4 +58,11 @@ app.include_router(
     document_router,
     prefix="/api/document",
     tags=["Document Extraction"]
+)
+
+
+app.include_router(
+    report_router,
+    prefix="/api/report",
+    tags=["Report"]
 )

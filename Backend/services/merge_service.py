@@ -6,19 +6,40 @@ def get_first_non_empty(*values):
 
     for value in values:
 
-        if (
-            value is not None
-            and value != ""
+        if(
+            value is None
         ):
-            return value
+            continue
+        
+        if(
+            isinstance(
+                value,
+                str
+            )
+        ):
+            value = value.strip()
+            
+            if value.lower() in [
+                "",
+                "N/A",
+                "null",
+                "none"
+            ]:
+                continue
+        return value
 
     return None
+
 
 def merge_documents(
     policy_data=None,
     rc_data=None,
     dl_data=None
 ):
+    
+    print("This is policy",policy_data)
+    print("This is",rc_data)
+    print("This is DL",dl_data)
     
     master = MasterDocumentData()
     
@@ -29,6 +50,9 @@ def merge_documents(
     master.owner_name = (
         get_first_non_empty(
             rc_data.get(
+                "owner_name"
+            ),
+            policy_data.get(
                 "owner_name"
             ),
             policy_data.get(
@@ -121,6 +145,9 @@ def merge_documents(
             policy_data.get(
                 "owner_address"
             ),
+            policy_data.get(
+                "policy_holder_address"
+            ),
             dl_data.get(
                 "driver_address"
             )
@@ -130,10 +157,13 @@ def merge_documents(
     master.vehicle_number = (
         get_first_non_empty(
             rc_data.get(
-                "vehicle_number"
+                "registration_number"
             ),
             policy_data.get(
                 "vehicle_number"
+            ),
+            policy_data.get(
+                "registration_number"
             )
         )
     )

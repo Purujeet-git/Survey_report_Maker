@@ -1,33 +1,39 @@
-# schemas/master_schema.py
+from pydantic import BaseModel
+from typing import Optional
 
-MASTER_SCHEMA = {
-    "owner_name": None,
-    "owner_address": None,
-    "father_name": None,
 
-    "vehicle_number": None,
-    "vehicle_make_model": None,
-    "registration_date": None,
-    "engine_number": None,
-    "chassis_number": None,
-    "fuel_type": None,
-    "vehicle_class": None,
-    "manufacturing_year": None,
-    "seating_capacity": None,
-    "financer_name": None,
+class MasterDocumentData(
+    BaseModel
+):
 
-    "driver_name": None,
-    "driving_license_number": None,
-    "dl_issue_date": None,
-    "dl_validity": None,
-    "issuing_authority": None,
-    "vehicle_classes": None,
+    owner_name: Optional[str] = None
+    owner_address: Optional[str] = None
+    father_name: Optional[str] = None
 
-    "policy_number": None,
-    "claim_number": None,
-    "insurer_name": None,
-    "policy_start_date": None,
-    "policy_end_date": None,
-    "premium_amount": None,
-    "idv": None
-}
+    vehicle_number: Optional[str] = None
+    vehicle_make_model: Optional[str] = None
+    registration_date: Optional[str] = None
+    engine_number: Optional[str] = None
+    chassis_number: Optional[str] = None
+    fuel_type: Optional[str] = None
+    vehicle_class: Optional[str] = None
+    manufacturing_year: Optional[str] = None
+    seating_capacity: Optional[str] = None
+    financer_name: Optional[str] = None
+
+    driver_name: Optional[str] = None
+    driving_license_number: Optional[str] = None
+    date_of_birth: Optional[str] = None
+    dl_issue_date: Optional[str] = None
+    dl_validity: Optional[str] = None
+    issuing_authority: Optional[str] = None
+    vehicle_classes: Optional[str] = None
+    blood_group: Optional[str] = None
+
+    policy_number: Optional[str] = None
+    claim_number: Optional[str] = None
+    insurer_name: Optional[str] = None
+    policy_start_date: Optional[str] = None
+    policy_end_date: Optional[str] = None
+    premium_amount: Optional[str] = None
+    idv: Optional[str] = None
