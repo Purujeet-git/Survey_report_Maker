@@ -44,9 +44,11 @@ export default function BillingPage() {
         estimateFile
       );
 
+      const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
       const response =
         await fetch(
-          "http://localhost:8000/api/billing/generate",
+            `${API_URL}/api/billing/generate`,
           {
             method: "POST",
             body: formData,

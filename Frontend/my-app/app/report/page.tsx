@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 const ReportPage = () => {
     const [policyFile, setPolicyFile] =
         useState<File | null>(null);
@@ -35,9 +37,10 @@ const ReportPage = () => {
             documentType
         );
 
+
         const response =
             await fetch(
-                "http://localhost:8000/api/document/extract",
+                `${API_URL}/api/document/extract`,
                 {
                     method: "POST",
                     body: formData
@@ -147,7 +150,7 @@ const ReportPage = () => {
 
                 const mergeResponse =
                     await fetch(
-                        "http://localhost:8000/api/report/merge",
+                        `${API_URL}/api/report/merge`,
                         {
                             method: "POST",
                             headers: {
@@ -236,7 +239,7 @@ const ReportPage = () => {
 
             const response =
                 await fetch(
-                    "http://localhost:8000/api/report/generate",
+                    `${API_URL}/api/report/generate`,
                     {
                         method: "POST",
                         body: formData

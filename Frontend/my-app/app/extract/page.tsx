@@ -38,12 +38,14 @@ const page = () => {
                     documentType
                 );
 
+                const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
                 const response =
                     await fetch(
-                        "http://localhost:8000/api/document/extract",
+                        `${API_URL}/api/document/extract`,
                         {
                             method: "POST",
-                            body: formData
+                            body: formData,
                         }
                     );
 

@@ -27,7 +27,10 @@ export default function Home() {
       formData.append("rc_file", rcFile);
       formData.append("dl_file", dlFile);
 
-      const response = await fetch("http://localhost:8000/api/report/generate", {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+
+      const response = await fetch(`${API_URL}/api/report/generate`, {
         method: "POST",
         body: formData,
       });
@@ -54,24 +57,24 @@ export default function Home() {
     }
   };
 
-  const FileUploadCard = ({ 
-    title, 
-    description, 
-    file, 
-    setFile, 
-    id 
-  }: { 
-    title: string; 
-    description: string; 
-    file: File | null; 
+  const FileUploadCard = ({
+    title,
+    description,
+    file,
+    setFile,
+    id
+  }: {
+    title: string;
+    description: string;
+    file: File | null;
     setFile: (file: File | null) => void;
     id: string;
   }) => (
     <div className="relative group rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md transition-all hover:bg-white/20 hover:shadow-2xl hover:-translate-y-1">
-      <input 
-        type="file" 
+      <input
+        type="file"
         id={id}
-        className="hidden" 
+        className="hidden"
         accept=".pdf,.jpg,.jpeg,.png"
         onChange={(e) => {
           if (e.target.files && e.target.files[0]) {
@@ -99,7 +102,7 @@ export default function Home() {
             <FileText size={16} />
             <span>AI-Powered Extraction</span>
           </div>
-          <h1 className="bg-gradient-to-r from-blue-100 via-blue-300 to-blue-500 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl">
+          <h1 className="bg-linear-to-r from-blue-100 via-blue-300 to-blue-500 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl">
             Survey Report Maker
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-gray-400">
@@ -109,26 +112,26 @@ export default function Home() {
 
         <form onSubmit={handleGenerate} className="space-y-12">
           <div className="grid gap-6 md:grid-cols-3">
-            <FileUploadCard 
-              id="policy_file" 
-              title="Insurance Policy" 
-              description="Upload Policy PDF or Image" 
-              file={policyFile} 
-              setFile={setPolicyFile} 
+            <FileUploadCard
+              id="policy_file"
+              title="Insurance Policy"
+              description="Upload Policy PDF or Image"
+              file={policyFile}
+              setFile={setPolicyFile}
             />
-            <FileUploadCard 
-              id="rc_file" 
-              title="Registration Certificate" 
-              description="Upload RC PDF or Image" 
-              file={rcFile} 
-              setFile={setRcFile} 
+            <FileUploadCard
+              id="rc_file"
+              title="Registration Certificate"
+              description="Upload RC PDF or Image"
+              file={rcFile}
+              setFile={setRcFile}
             />
-            <FileUploadCard 
-              id="dl_file" 
-              title="Driving License" 
-              description="Upload DL PDF or Image" 
-              file={dlFile} 
-              setFile={setDlFile} 
+            <FileUploadCard
+              id="dl_file"
+              title="Driving License"
+              description="Upload DL PDF or Image"
+              file={dlFile}
+              setFile={setDlFile}
             />
           </div>
 
