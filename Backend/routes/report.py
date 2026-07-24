@@ -1,9 +1,10 @@
-from fastapi import (APIRouter,UploadFile,File)
+from fastapi import (APIRouter,UploadFile,File,BackgroundTasks)
 from fastapi.responses import ( FileResponse )
 from schemas.merge_request import MergeRequest
 from services.merge_service import merge_documents
 from utils.file_utils import (
-    save_upload_file
+    save_upload_file,
+    delete_file
 )
 
 from services.extraction_service import (
@@ -41,6 +42,7 @@ print("GENERATE ROUTE CALLED")
     "/generate"
 )
 async def generate_report(
+    background_tasks:BackgroundTasks,
     policy_file:
         UploadFile = File(None),
         
@@ -109,13 +111,26 @@ async def generate_report(
         )
     )
     
+    background_tasks.add_task(delete_file,output_path)
+    
+    if policy_file:
+        background_tasks.add_task(delete_file, policy_path)
+
+    if rc_file:
+        background_tasks.add_task(delete_file, rc_path)
+
+    if dl_file:
+        background_tasks.add_task(delete_file, dl_path)
+    
     return FileResponse(
         output_path,
         filename=
             "Survey_Report.docx",
             
         media_type=
-             "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        
+        background=BackgroundTasks
     )
     
     
